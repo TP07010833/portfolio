@@ -26,26 +26,15 @@ export default function CodingAnimation() {
   const [position, setPosition] = useState<number | null>(null)
 
   useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let timer: number | undefined
 
-    const updateMotion = () => {
-      window.clearInterval(timer)
-      if (preference.matches) {
-        setPosition(null)
-        return
-      }
-      setPosition(0)
-      timer = window.setInterval(() => {
-        if (!document.hidden) setPosition(previous => ((previous ?? 0) + 1) % (lastCharacter + 10))
-      }, 52)
-    }
+    setPosition(0)
+    timer = window.setInterval(() => {
+      if (!document.hidden) setPosition(previous => ((previous ?? 0) + 1) % (lastCharacter + 10))
+    }, 52)
 
-    updateMotion()
-    preference.addEventListener('change', updateMotion)
     return () => {
       window.clearInterval(timer)
-      preference.removeEventListener('change', updateMotion)
     }
   }, [])
 

@@ -132,6 +132,13 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   background: var(--green);
   vertical-align: -.18em;
 }
+.hero-art .code-card { animation: portfolio-terminal-drift 4.8s ease-in-out infinite; }
+.typing-caret { animation: portfolio-caret-blink 1s step-end infinite; }
+@keyframes portfolio-terminal-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+@keyframes portfolio-caret-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .typing-caret { animation: caret-blink 1s step-end infinite; }
   @keyframes caret-blink { 50% { opacity: 0; } }
