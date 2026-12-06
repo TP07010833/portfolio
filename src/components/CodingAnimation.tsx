@@ -37,8 +37,8 @@ export default function CodingAnimation() {
       }
       setPosition(0)
       timer = window.setInterval(() => {
-        if (!document.hidden) setPosition(previous => ((previous ?? 0) + 1) % (lastCharacter + 32))
-      }, 65)
+        if (!document.hidden) setPosition(previous => ((previous ?? 0) + 1) % (lastCharacter + 10))
+      }, 52)
     }
 
     updateMotion()
