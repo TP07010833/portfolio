@@ -387,6 +387,7 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   color: var(--green);
   background: #202b23;
   font: 700 11px var(--mono);
+  animation: technology-float 3.4s var(--symbol-delay) ease-in-out infinite;
 }
 
 .technology-logo { display: block; }
@@ -406,6 +407,20 @@ body:has(.case-dialog[open]) { overflow: hidden; }
     from { transform: perspective(150px) rotateY(0deg); }
     to { transform: perspective(150px) rotateY(360deg); }
   }
+}
+
+@media (hover: hover) {
+  .stack-card:is(:hover, :focus-visible) .technology-symbol {
+    animation: technology-float 3.4s var(--symbol-delay) ease-in-out infinite, technology-rotate 680ms var(--symbol-delay) cubic-bezier(.35,.1,.25,1) both;
+  }
+}
+@keyframes technology-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@keyframes technology-rotate {
+  from { transform: perspective(150px) rotateY(0deg); }
+  to { transform: perspective(150px) rotateY(360deg); }
 }
 
 .about-typing { display: grid; }
