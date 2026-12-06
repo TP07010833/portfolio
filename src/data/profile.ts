@@ -10,6 +10,7 @@ export const profile = {
   interests: 'Backend · APIs REST · Integração de sistemas · Automação · Desenvolvimento de inteligência artificial',
   about: 'Sou estudante de Análise e Desenvolvimento de Sistemas. Desenvolvo e mantenho sistemas web e tenho experiência prática na criação de ferramentas para resolver problemas operacionais.',
   contacts: {
+    whatsapp: 'https://wa.me/5596981209329',
     email: '',
     github: '',
     linkedin: '',

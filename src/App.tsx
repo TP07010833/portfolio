@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Braces, Code2, Database, Mail, Menu, X, Layers3
+  Braces, Code2, Database, Mail, Menu, MessageCircle, X, Layers3
 } from 'lucide-react'
 import AboutTyping from './components/AboutTyping'
 import CodingAnimation from './components/CodingAnimation'
@@ -17,6 +17,7 @@ const navigation = [
 ]
 
 const contacts = [
+  { name: 'WhatsApp · (96) 98120-9329', href: profile.contacts.whatsapp, Icon: MessageCircle },
   { name: 'E-mail', href: profile.contacts.email && 'mailto:' + profile.contacts.email, Icon: Mail },
   { name: 'GitHub', href: profile.contacts.github, Icon: Code2 },
   { name: 'LinkedIn', href: profile.contacts.linkedin, Icon: Braces },
