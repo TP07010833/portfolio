@@ -422,6 +422,15 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   from { transform: perspective(150px) rotateY(0deg); }
   to { transform: perspective(150px) rotateY(360deg); }
 }
+@media (max-width: 650px) {
+  .technology-symbol {
+    animation: technology-mobile-float 2.2s var(--symbol-delay) ease-in-out infinite;
+  }
+  @keyframes technology-mobile-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.05); }
+  }
+}
 
 .about-typing { display: grid; }
 .about-typing > span { grid-area: 1 / 1; }
