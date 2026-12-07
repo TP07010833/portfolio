@@ -660,6 +660,21 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   .contact-motion { inset: 0; width: auto; height: auto; border: 0; }
 }
 
+/* Light packets stay attached to the circuit paths. */
+.circuit-nodes circle {
+  fill: #568262;
+  stroke: #8abf94;
+  stroke-width: .7;
+  filter: none;
+  animation: none;
+}
+.circuit-packets circle {
+  fill: #c5f7cd;
+  stroke: #7fdc90;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 5px #a4f5b2) drop-shadow(0 0 10px #6bdb7e);
+}
+
 .about-typing { display: grid; }
 .about-typing > span { grid-area: 1 / 1; }
 .about-typing-reserve { opacity: 0; }
