@@ -639,6 +639,7 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 .contact-box { overflow: hidden; }
 .contact-copy, .contact-action { position: relative; z-index: 1; }
 .contact-motion {
+  position: absolute;
   inset: 0;
   width: auto;
   height: auto;
