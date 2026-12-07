@@ -589,6 +589,52 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   .contact-motion { right: 22px; bottom: 25px; width: calc(100% - 44px); }
 }
 
+/* Animated circuit-board motif */
+.contact-box { min-height: 198px; }
+.contact-action { align-self: center; gap: 9px; }
+.contact-motion {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: min(27vw, 330px);
+  height: 104px;
+  overflow: hidden;
+  border-left: 1px solid #45654d;
+  background: radial-gradient(circle at 54% 48%, #284b31aa, transparent 56%);
+}
+.contact-motion svg { display: block; width: 100%; height: 100%; }
+.circuit-traces path {
+  fill: none;
+  stroke: #5e966b;
+  stroke-width: 1.15;
+  opacity: .55;
+}
+.circuit-nodes circle {
+  fill: #99e5a6;
+  stroke: #d1f6d6;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 3px #98e6a8);
+  animation: circuit-node 2.8s ease-in-out infinite;
+}
+.circuit-nodes circle:nth-child(3n) { animation-delay: .8s; }
+.circuit-nodes circle:nth-child(3n + 2) { animation-delay: 1.5s; }
+.circuit-signal {
+  fill: none;
+  stroke: #c3f7cc;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-dasharray: 18 210;
+  animation: circuit-flow 3.2s linear infinite;
+  filter: drop-shadow(0 0 5px #a5f3b4);
+}
+@keyframes circuit-flow { to { stroke-dashoffset: -228; } }
+@keyframes circuit-node { 0%, 100% { opacity: .35; scale: .7; } 45% { opacity: 1; scale: 1.25; } }
+@media (max-width: 650px) {
+  .contact-box { min-height: 220px; padding-bottom: 83px; }
+  .contact-action { top: 19px; right: 20px; }
+  .contact-motion { position: absolute; right: 20px; bottom: 19px; width: calc(100% - 40px); height: 54px; border-left: 0; border-top: 1px solid #45654d; }
+}
+
 .about-typing { display: grid; }
 .about-typing > span { grid-area: 1 / 1; }
 .about-typing-reserve { opacity: 0; }
