@@ -155,29 +155,27 @@ function App() {
             </div>
             <div className="contact-action">
               <span className="contact-availability"><i />Disponível para oportunidades</span>
-              <div className="contact-motion" aria-hidden="true">
-                <svg viewBox="0 0 360 120" preserveAspectRatio="none">
-                  <g className="circuit-traces">
-                    <path d="M0 16H68L92 40H156L180 64H244L270 38H360" />
-                    <path d="M0 39H48L72 63H126L151 88H210L238 60H302L326 84H360" />
-                    <path d="M0 76H39L64 51H112L137 26H195L221 51H285L310 26H360" />
-                    <path d="M0 102H84L108 78H164L188 102H251L278 75H360" />
-                    <path d="M20 0V25L45 50V120" />
-                    <path d="M118 0V17L143 42V120" />
-                    <path d="M234 0V22L259 47V120" />
-                    <path d="M326 0V35L302 59V120" />
-                  </g>
-                  <g className="circuit-nodes">
-                    <circle cx="68" cy="16" r="4" /><circle cx="156" cy="40" r="4" /><circle cx="244" cy="64" r="4" />
-                    <circle cx="72" cy="63" r="4" /><circle cx="210" cy="88" r="4" /><circle cx="302" cy="60" r="4" />
-                    <circle cx="64" cy="51" r="4" /><circle cx="195" cy="26" r="4" /><circle cx="285" cy="51" r="4" />
-                    <circle cx="108" cy="78" r="4" /><circle cx="251" cy="102" r="4" /><circle cx="278" cy="75" r="4" />
-                  </g>
-                  <path className="circuit-signal" d="M0 16H68L92 40H156L180 64H244L270 38H360" />
-                  <path className="circuit-signal circuit-signal-delayed" d="M0 76H39L64 51H112L137 26H195L221 51H285L310 26H360" />
-                  <path className="circuit-signal circuit-signal-slow" d="M0 102H84L108 78H164L188 102H251L278 75H360" />
-                </svg>
-              </div>
+            </div>
+            <div className="contact-motion" aria-hidden="true">
+              <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+                <g className="circuit-traces">
+                  <path d="M0 16H68L92 40H156L180 64H244L270 38H360" />
+                  <path d="M0 39H48L72 63H126L151 88H210L238 60H302L326 84H360" />
+                  <path d="M0 76H39L64 51H112L137 26H195L221 51H285L310 26H360" />
+                  <path d="M0 102H84L108 78H164L188 102H251L278 75H360" />
+                  <path d="M20 0V25L45 50V120" /><path d="M118 0V17L143 42V120" />
+                  <path d="M234 0V22L259 47V120" /><path d="M326 0V35L302 59V120" />
+                </g>
+                <g className="circuit-nodes">
+                  <circle cx="68" cy="16" r="4" /><circle cx="156" cy="40" r="4" /><circle cx="244" cy="64" r="4" />
+                  <circle cx="72" cy="63" r="4" /><circle cx="210" cy="88" r="4" /><circle cx="302" cy="60" r="4" />
+                  <circle cx="64" cy="51" r="4" /><circle cx="195" cy="26" r="4" /><circle cx="285" cy="51" r="4" />
+                  <circle cx="108" cy="78" r="4" /><circle cx="251" cy="102" r="4" /><circle cx="278" cy="75" r="4" />
+                </g>
+                <path className="circuit-signal" d="M0 16H68L92 40H156L180 64H244L270 38H360" />
+                <path className="circuit-signal circuit-signal-delayed" d="M0 76H39L64 51H112L137 26H195L221 51H285L310 26H360" />
+                <path className="circuit-signal circuit-signal-slow" d="M0 102H84L108 78H164L188 102H251L278 75H360" />
+              </svg>
             </div>
           </div>
         </section>
