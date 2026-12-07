@@ -482,6 +482,56 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   }
 }
 
+/* Compact contact call-to-action */
+.contact-box {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 190px;
+  gap: clamp(28px, 7vw, 100px);
+  padding: clamp(26px, 3.5vw, 42px) clamp(28px, 5vw, 58px);
+  background: linear-gradient(110deg, #111b14 0%, #15271b 100%);
+}
+.contact-box::after { content: none; }
+.contact-copy h2 { max-width: none; margin: 7px 0 8px; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; }
+.contact-copy > p { color: #b9c9bd; font-size: 15px; line-height: 1.5; }
+.contact-links { margin-top: 18px; }
+.contact-links a { min-height: 42px; padding: 10px 14px; font-size: 13px; }
+.contact-action { display: grid; justify-items: center; gap: 14px; min-width: 150px; }
+.contact-action .contact-availability { white-space: nowrap; color: #d1e2d4; font-size: 11px; }
+.contact-motion { position: relative; width: 88px; height: 88px; }
+.contact-motion i {
+  position: absolute;
+  inset: 8px;
+  display: block;
+  border: 1px solid #8fce9b80;
+  border-radius: 50%;
+  animation: contact-orbit 6s linear infinite;
+}
+.contact-motion i:nth-child(2) { inset: 22px; border-color: #b4efbf; animation-direction: reverse; animation-duration: 4s; }
+.contact-motion b {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b4efbf;
+  box-shadow: 0 0 0 6px #b4efbf24, 0 0 18px #b4efbf88;
+  animation: contact-pulse 1.8s ease-in-out infinite;
+}
+@keyframes contact-orbit { to { rotate: 360deg; } }
+@keyframes contact-pulse { 50% { scale: 1.35; opacity: .55; } }
+@media (max-width: 650px) {
+  .contact-box { grid-template-columns: 1fr auto; min-height: 0; gap: 14px; padding: 25px 22px; }
+  .contact-copy h2 { font-size: 32px; }
+  .contact-copy > p { max-width: 25ch; font-size: 14px; }
+  .contact-action { min-width: auto; align-self: center; }
+  .contact-action .contact-availability { display: none; }
+  .contact-motion { width: 58px; height: 58px; }
+  .contact-motion i { inset: 5px; }
+  .contact-motion i:nth-child(2) { inset: 15px; }
+  .contact-links { margin-top: 16px; }
+}
+
 .about-typing { display: grid; }
 .about-typing > span { grid-area: 1 / 1; }
 .about-typing-reserve { opacity: 0; }

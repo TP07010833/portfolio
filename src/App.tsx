@@ -143,8 +143,8 @@ function App() {
           <div className="contact-box">
             <div className="contact-copy">
               <div className="eyebrow">CONTATO</div>
-              <h2>Vamos conversar sobre<br/><span>seu próximo sistema.</span></h2>
-              <p>Estou aberto a oportunidades profissionais e projetos que transformem processos operacionais em soluções digitais claras e confiáveis.</p>
+              <h2>Vamos <span>conversar?</span></h2>
+              <p>Projetos, oportunidades e soluções digitais.</p>
               {contacts.length > 0 ? (
                 <div className="contact-links">
                   {contacts.map(({ name, href, Icon }) => (
@@ -153,17 +153,10 @@ function App() {
                 </div>
               ) : <div className="contact-pending"><span>Disponível para oportunidades</span><p>Os canais profissionais serão publicados em breve.</p></div>}
             </div>
-            <aside className="contact-aside" aria-label="Áreas de atuação">
-              <p className="contact-availability"><i />Disponível para oportunidades</p>
-              <div className="contact-focus">
-                <span>ÁREAS DE ATUAÇÃO</span>
-                <ul>
-                  <li>Sistemas web</li>
-                  <li>Automação de processos</li>
-                  <li>Integração de sistemas</li>
-                </ul>
-              </div>
-            </aside>
+            <div className="contact-action">
+              <span className="contact-availability"><i />Disponível para oportunidades</span>
+              <div className="contact-motion" aria-hidden="true"><i /><i /><b /></div>
+            </div>
           </div>
         </section>
       </main>
