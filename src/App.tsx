@@ -153,9 +153,6 @@ function App() {
                 </div>
               ) : <div className="contact-pending"><span>Disponível para oportunidades</span><p>Os canais profissionais serão publicados em breve.</p></div>}
             </div>
-            <div className="contact-action">
-              <span className="contact-availability"><i />Disponível para oportunidades</span>
-            </div>
             <div className="contact-motion" aria-hidden="true">
               <svg viewBox="0 0 360 120" preserveAspectRatio="none">
                 <g className="circuit-traces">
