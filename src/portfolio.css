@@ -54,9 +54,59 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 }
 .contact-pending > span { color: var(--green); font: 700 12px var(--mono); }
 .contact-pending > p { margin: 0; color: #c2d0c5; font-size: 13px; }
+.contact-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
+  gap: clamp(36px, 8vw, 120px);
+  align-items: end;
+  padding: clamp(32px, 5vw, 64px);
+  border-color: #466950;
+  background: radial-gradient(ellipse at 92% 14%, #31593a, #17251b 51%, #101712 100%);
+}
+.contact-box::after { right: 4%; top: 2%; font-size: clamp(110px, 14vw, 190px); }
+.contact-copy, .contact-aside { position: relative; z-index: 1; }
+.contact-copy h2 { max-width: 14ch; margin-block: 16px 20px; font-size: clamp(38px, 4.5vw, 59px); }
+.contact-copy > p { max-width: 53ch; margin: 0; color: #c5d1c8; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.7; }
+.contact-links { margin-top: 30px; }
+.contact-links a {
+  min-height: 50px;
+  padding: 14px 18px;
+  border-color: #78a681;
+  border-radius: 6px;
+  background: #b5e7be;
+  color: #102016;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.contact-links a svg { color: #174923 !important; }
+.contact-links a:hover { background: #d0f4d5; box-shadow: 0 10px 28px #0005; transform: translateY(-2px); }
+.contact-aside {
+  display: grid;
+  gap: 28px;
+  padding: 24px 0 2px 26px;
+  border-left: 1px solid #62816a;
+}
+.contact-availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #d5e7d8;
+  font: 700 12px var(--mono);
+  letter-spacing: .02em;
+}
+.contact-availability i { width: 9px; height: 9px; border-radius: 50%; background: #94e6a4; box-shadow: 0 0 0 5px #94e6a41f; }
+.contact-focus > span { color: #a9c5ae; font: 700 11px var(--mono); letter-spacing: .11em; }
+.contact-focus ul { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.contact-focus li { color: #e0ebe2; font-size: 15px; }
+.contact-focus li::before { content: '—'; margin-right: 9px; color: var(--green); }
 @media (max-width: 650px) {
   .projects-grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(34px, 9vw, 43px); }
+  .contact-box { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
+  .contact-copy h2 { font-size: clamp(34px, 10vw, 43px); }
+  .contact-aside { gap: 22px; padding: 24px 0 0; border-top: 1px solid #62816a; border-left: 0; }
 }
 /* Visual hierarchy and interaction */
 .site-header { border-bottom-color: #26332a; }

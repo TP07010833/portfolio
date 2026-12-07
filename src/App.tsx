@@ -141,16 +141,29 @@ function App() {
 
         <section className="contact-section section-wrap" id="contato">
           <div className="contact-box">
-            <div className="eyebrow">CONTATO</div>
-            <h2>Vamos construir<br/><span>algo útil?</span></h2>
-            <p>Aberto a conexões profissionais, oportunidades e conversas sobre desenvolvimento de software.</p>
-            {contacts.length > 0 ? (
-              <div className="contact-links">
-                {contacts.map(({ name, href, Icon }) => (
-                  <a key={name} href={href}><Icon size={17} /> {name}</a>
-                ))}
+            <div className="contact-copy">
+              <div className="eyebrow">CONTATO</div>
+              <h2>Vamos conversar sobre<br/><span>seu próximo sistema.</span></h2>
+              <p>Estou aberto a oportunidades profissionais e projetos que transformem processos operacionais em soluções digitais claras e confiáveis.</p>
+              {contacts.length > 0 ? (
+                <div className="contact-links">
+                  {contacts.map(({ name, href, Icon }) => (
+                    <a key={name} href={href} target="_blank" rel="noreferrer"><Icon size={18} /> <span>{name}</span></a>
+                  ))}
+                </div>
+              ) : <div className="contact-pending"><span>Disponível para oportunidades</span><p>Os canais profissionais serão publicados em breve.</p></div>}
+            </div>
+            <aside className="contact-aside" aria-label="Áreas de atuação">
+              <p className="contact-availability"><i />Disponível para oportunidades</p>
+              <div className="contact-focus">
+                <span>ÁREAS DE ATUAÇÃO</span>
+                <ul>
+                  <li>Sistemas web</li>
+                  <li>Automação de processos</li>
+                  <li>Integração de sistemas</li>
+                </ul>
               </div>
-            ) : <div className="contact-pending"><span>Disponível para oportunidades</span><p>Os canais profissionais serão publicados em breve.</p></div>}
+            </aside>
           </div>
         </section>
       </main>
