@@ -57,20 +57,20 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 .contact-box {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
-  gap: clamp(36px, 8vw, 120px);
+  gap: clamp(28px, 6vw, 80px);
   align-items: end;
-  padding: clamp(32px, 5vw, 64px);
+  padding: clamp(28px, 4vw, 48px);
   border-color: #466950;
   background: radial-gradient(ellipse at 92% 14%, #31593a, #17251b 51%, #101712 100%);
 }
 .contact-box::after { right: 4%; top: 2%; font-size: clamp(110px, 14vw, 190px); }
 .contact-copy, .contact-aside { position: relative; z-index: 1; }
-.contact-copy h2 { max-width: 14ch; margin-block: 16px 20px; font-size: clamp(38px, 4.5vw, 59px); }
+.contact-copy h2 { max-width: 17ch; margin-block: 12px 16px; font-size: clamp(32px, 3.8vw, 48px); }
 .contact-copy > p { max-width: 53ch; margin: 0; color: #c5d1c8; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.7; }
-.contact-links { margin-top: 30px; }
+.contact-links { margin-top: 24px; }
 .contact-links a {
-  min-height: 50px;
-  padding: 14px 18px;
+  min-height: 46px;
+  padding: 12px 16px;
   border-color: #78a681;
   border-radius: 6px;
   background: #b5e7be;
@@ -83,8 +83,8 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 .contact-links a:hover { background: #d0f4d5; box-shadow: 0 10px 28px #0005; transform: translateY(-2px); }
 .contact-aside {
   display: grid;
-  gap: 28px;
-  padding: 24px 0 2px 26px;
+  gap: 20px;
+  padding: 18px 0 2px 22px;
   border-left: 1px solid #62816a;
 }
 .contact-availability {
@@ -104,8 +104,8 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 @media (max-width: 650px) {
   .projects-grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(34px, 9vw, 43px); }
-  .contact-box { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
-  .contact-copy h2 { font-size: clamp(34px, 10vw, 43px); }
+  .contact-box { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
+  .contact-copy h2 { font-size: clamp(32px, 9vw, 40px); }
   .contact-aside { gap: 22px; padding: 24px 0 0; border-top: 1px solid #62816a; border-left: 0; }
 }
 /* Visual hierarchy and interaction */
