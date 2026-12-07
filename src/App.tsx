@@ -174,6 +174,8 @@ function App() {
                     <circle cx="108" cy="78" r="4" /><circle cx="251" cy="102" r="4" /><circle cx="278" cy="75" r="4" />
                   </g>
                   <path className="circuit-signal" d="M0 16H68L92 40H156L180 64H244L270 38H360" />
+                  <path className="circuit-signal circuit-signal-delayed" d="M0 76H39L64 51H112L137 26H195L221 51H285L310 26H360" />
+                  <path className="circuit-signal circuit-signal-slow" d="M0 102H84L108 78H164L188 102H251L278 75H360" />
                 </svg>
               </div>
             </div>

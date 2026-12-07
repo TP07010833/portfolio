@@ -635,6 +635,30 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   .contact-motion { position: absolute; right: 20px; bottom: 19px; width: calc(100% - 40px); height: 54px; border-left: 0; border-top: 1px solid #45654d; }
 }
 
+/* Circuit animation spans the full contact panel */
+.contact-box { overflow: hidden; }
+.contact-copy, .contact-action { position: relative; z-index: 1; }
+.contact-motion {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  opacity: .82;
+  background: radial-gradient(ellipse at 72% 48%, #2d56374d, transparent 55%);
+}
+.contact-motion svg { width: 100%; height: 100%; }
+.circuit-traces path {
+  stroke-dasharray: 42 10;
+  animation: circuit-trace 13s linear infinite;
+}
+.circuit-signal { opacity: .88; }
+.circuit-signal-delayed { animation-delay: -1.05s; }
+.circuit-signal-slow { animation-duration: 4.6s; animation-delay: -2.2s; }
+@keyframes circuit-trace { to { stroke-dashoffset: -104; } }
+@media (max-width: 650px) {
+  .contact-motion { inset: 0; width: auto; height: auto; border: 0; }
+}
+
 .about-typing { display: grid; }
 .about-typing > span { grid-area: 1 / 1; }
 .about-typing-reserve { opacity: 0; }
