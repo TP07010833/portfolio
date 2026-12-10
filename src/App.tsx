@@ -87,7 +87,6 @@ function App() {
         <section className="hero section-wrap" id="inicio">
           <div className="hero-copy">
             <p className="hero-kicker">PORTFÓLIO · DESENVOLVIMENTO DE SOFTWARE</p>
-            <p className="hero-name">{profile.name}</p>
             <h1>Desenvolvimento e manutenção de <span>sistemas web.</span></h1>
             <p className="hero-description">Desenvolvo sistemas para automatizar processos e integrar ferramentas. Também sou responsável pela manutenção e pela continuidade da operação dos sistemas que apresento aqui.</p>
             <div className="hero-actions">
