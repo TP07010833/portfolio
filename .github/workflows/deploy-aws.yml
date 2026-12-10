@@ -43,7 +43,8 @@ jobs:
           DEPLOY_HOST: ${{ secrets.PORTFOLIO_DEPLOY_HOST }}
         run: |
           install -d -m 700 "$HOME/.ssh"
-          printf '%s' "$DEPLOY_KEY" > "$HOME/.ssh/portfolio_deploy"
+          # A quebra de linha final é necessária para o formato OpenSSH.
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/portfolio_deploy"
           chmod 600 "$HOME/.ssh/portfolio_deploy"
           ssh-keyscan -H "$DEPLOY_HOST" >> "$HOME/.ssh/known_hosts"
 
