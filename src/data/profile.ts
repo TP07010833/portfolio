@@ -1,4 +1,5 @@
 export const profile = {
+  name: 'César Afonso',
   initial: 'A',
   photo: {
     file: 'foto-perfil.jpeg',

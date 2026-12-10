@@ -212,6 +212,14 @@ body:has(.case-dialog[open]) { overflow: hidden; }
   font: 700 11px/1.2 var(--mono);
   letter-spacing: .12em;
 }
+.hero-name {
+  margin: 0 0 10px;
+  color: #dce9de;
+  font: 700 clamp(18px, 2vw, 25px)/1.1 'Manrope', sans-serif;
+  letter-spacing: -.035em;
+}
+.brand > span { display: grid; gap: 2px; color: var(--white); font-size: 13px; letter-spacing: -.01em; }
+.brand > span small { color: #9bac9f; font: 600 10px var(--mono); letter-spacing: .04em; }
 .section-label { display: block; }
 .hero-signals {
   display: flex;

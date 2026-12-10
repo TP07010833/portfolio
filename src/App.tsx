@@ -66,7 +66,7 @@ function App() {
           menuButton.current?.focus()
         }
       }}>
-        <a className="brand" href="#inicio" onClick={closeMenu}><img className="brand-portrait" src={import.meta.env.BASE_URL + profile.photo.file} alt={profile.photo.alt} width={profile.photo.width} height={profile.photo.height} /><span>Desenvolvedor de software</span></a>
+        <a className="brand" href="#inicio" onClick={closeMenu}><img className="brand-portrait" src={import.meta.env.BASE_URL + profile.photo.file} alt={profile.photo.alt} width={profile.photo.width} height={profile.photo.height} /><span>{profile.name}<small>Desenvolvedor de software</small></span></a>
         <button ref={menuButton} className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="menu-principal" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>{menuOpen ? <X /> : <Menu />}</button>
         <nav id="menu-principal" aria-label="Navegação principal" className={menuOpen ? 'nav nav-open' : 'nav'}>
           {navigation.map(({ id, label }) => (
@@ -87,6 +87,7 @@ function App() {
         <section className="hero section-wrap" id="inicio">
           <div className="hero-copy">
             <p className="hero-kicker">PORTFÓLIO · DESENVOLVIMENTO DE SOFTWARE</p>
+            <p className="hero-name">{profile.name}</p>
             <h1>Desenvolvimento e manutenção de <span>sistemas web.</span></h1>
             <p className="hero-description">Desenvolvo sistemas para automatizar processos e integrar ferramentas. Também sou responsável pela manutenção e pela continuidade da operação dos sistemas que apresento aqui.</p>
             <div className="hero-actions">
