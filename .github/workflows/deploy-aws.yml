@@ -1,0 +1,63 @@
+name: Publicar portfólio na AWS
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Digite DEPLOY_PORTFOLIO para confirmar a publicação"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: inputs.confirmation == 'DEPLOY_PORTFOLIO'
+    name: Validar e publicar
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Baixar código aprovado
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências bloqueadas
+        run: npm ci --ignore-scripts
+
+      - name: Gerar versão de produção
+        run: npm run build
+
+      - name: Configurar chave restrita de publicação
+        env:
+          DEPLOY_KEY: ${{ secrets.PORTFOLIO_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.PORTFOLIO_DEPLOY_HOST }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s' "$DEPLOY_KEY" > "$HOME/.ssh/portfolio_deploy"
+          chmod 600 "$HOME/.ssh/portfolio_deploy"
+          ssh-keyscan -H "$DEPLOY_HOST" >> "$HOME/.ssh/known_hosts"
+
+      - name: Enviar somente os arquivos estáticos
+        env:
+          DEPLOY_HOST: ${{ secrets.PORTFOLIO_DEPLOY_HOST }}
+        run: |
+          rsync -az --delete \
+            -e "ssh -i $HOME/.ssh/portfolio_deploy -o BatchMode=yes" \
+            dist/ "portfolio-deploy@$DEPLOY_HOST:/"
+
+      - name: Ativar a versão enviada
+        env:
+          DEPLOY_HOST: ${{ secrets.PORTFOLIO_DEPLOY_HOST }}
+        run: |
+          ssh -i "$HOME/.ssh/portfolio_deploy" -o BatchMode=yes \
+            "portfolio-deploy@$DEPLOY_HOST" deploy-portfolio
